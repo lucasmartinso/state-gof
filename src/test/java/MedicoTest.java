@@ -18,8 +18,6 @@ public class MedicoTest {
         assertEquals("Contratado", medico.getNomeEstado());
     }
 
-    // Medico contratado
-
     @Test
     void naoDeveContratarMedicoContratado() {
         medico.setEstado(MedicoEstadoContratado.getInstance());
@@ -61,8 +59,6 @@ public class MedicoTest {
         assertEquals(MedicoEstadoTransferido.getInstance(), medico.getEstado());
     }
 
-    // Medico afastado
-
     @Test
     void deveContratarMedicoAfastado() {
         medico.setEstado(MedicoEstadoAfastado.getInstance());
@@ -101,8 +97,6 @@ public class MedicoTest {
         assertFalse(medico.transferir());
     }
 
-    // Medico denunciado
-
     @Test
     void naoDeveContratarMedicoDenunciado() {
         medico.setEstado(MedicoEstadoDenunciado.getInstance());
@@ -140,8 +134,6 @@ public class MedicoTest {
         medico.setEstado(MedicoEstadoDenunciado.getInstance());
         assertFalse(medico.transferir());
     }
-
-    // Medico bonificado
 
     @Test
     void deveContratarMedicoBonificado() {
@@ -182,8 +174,6 @@ public class MedicoTest {
         assertEquals(MedicoEstadoTransferido.getInstance(), medico.getEstado());
     }
 
-    // Medico transferido
-
     @Test
     void naoDeveContratarMedicoTransferido() {
         medico.setEstado(MedicoEstadoTransferido.getInstance());
@@ -219,8 +209,6 @@ public class MedicoTest {
         medico.setEstado(MedicoEstadoTransferido.getInstance());
         assertFalse(medico.transferir());
     }
-
-    // Medico demitido
 
     @Test
     void deveContratarMedicoDemitido() {

@@ -1,33 +1,33 @@
 package org.state;
 
 public class Medico {
-    public String nome;
-    public String crm;
+    private String nome;
+    private String crm;
     private MedicoEstado estado;
 
     public Medico() {
         this.estado = MedicoEstadoContratado.getInstance();
     }
 
-    public void setEstado(MedicoEstado medico) {
+    public void setEstado(MedicoEstado estado) {
         this.estado = estado;
     }
 
-    public boolean contratar(Medico medico) {
-        return this.contratar(this);
+    public boolean contratar() {
+        return estado.contratar(this);
     }
 
-    public boolean demitir(Medico medico) {return this.demitir(this);}
+    public boolean demitir() {return estado.demitir(this);}
 
-    public boolean afastar(Medico medico) {
-        return this.afastar(this);
+    public boolean afastar() {
+        return estado.afastar(this);
     }
 
-    public boolean denunciar(Medico medico) { return this.denunciar(this);}
+    public boolean denunciar() { return estado.denunciar(this);}
 
-    public boolean bonificar(Medico medico) {return this.bonificar(this);}
+    public boolean bonificar() {return estado.bonificar(this);}
 
-    public boolean transferir(Medico medico) { return this.transferir(this);}
+    public boolean transferir() { return estado.transferir(this);}
 
     public String getNomeEstado() {return estado.getEstado();}
 

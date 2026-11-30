@@ -13,4 +13,14 @@ public class MedicoEstadoBonificado extends MedicoEstado {
         medico.setEstado(MedicoEstadoContratado.getInstance());
         return true;
     }
+
+    public boolean denunciar(Medico medico) {
+        medico.setEstado(MedicoEstadoDenunciado.getInstance());
+        return true;
+    }
+
+    public boolean transferir(Medico medico) {
+        medico.setEstado(MedicoEstadoTransferido.getInstance());
+        return true;
+    }
 }

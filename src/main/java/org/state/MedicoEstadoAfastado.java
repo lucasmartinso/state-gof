@@ -13,4 +13,9 @@ public class MedicoEstadoAfastado extends MedicoEstado {
         medico.setEstado(MedicoEstadoContratado.getInstance());
         return true;
     }
+
+    public boolean demitir(Medico medico) {
+        medico.setEstado(MedicoEstadoDemitido.getInstance());
+        return true;
+    }
 }

@@ -9,8 +9,28 @@ public class MedicoEstadoContratado extends MedicoEstado {
         return "Contratado";
     }
 
-    public boolean contratar(Medico medico) {
-        medico.setEstado(MedicoEstadoContratado.getInstance());
+    public boolean demitir(Medico medico) {
+        medico.setEstado(MedicoEstadoDemitido.getInstance());
+        return true;
+    }
+
+    public boolean afastar(Medico medico) {
+        medico.setEstado(MedicoEstadoAfastado.getInstance());
+        return true;
+    }
+
+    public boolean denunciar(Medico medico) {
+        medico.setEstado(MedicoEstadoDenunciado.getInstance());
+        return true;
+    }
+
+    public boolean bonificar(Medico medico) {
+        medico.setEstado(MedicoEstadoBonificado.getInstance());
+        return true;
+    }
+
+    public boolean transferir(Medico medico) {
+        medico.setEstado(MedicoEstadoTransferido.getInstance());
         return true;
     }
 }
